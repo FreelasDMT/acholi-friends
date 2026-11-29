@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acholi Friends — Bolsas Africanas Artesanais · Uganda</title>
+  <meta name="description" content="Bolsas feitas à mão pela tribo Acholi no norte de Uganda. 100% da renda revertida em recursos básicos. Handmade for humanitarian aid.">
+
+  <!-- Preload FontShare General Sans Extralight -->
+  <link rel="preload" href="assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Extralight.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/GeneralSans_Complete/Fonts/WEB/css/general-sans.css">
+
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#F6ECD9',
+            cardCream: '#FCF7EC',
+            sand: '#EAD8B8',
+            sandDeep: '#DEC396',
+            umber: '#18100A',
+            umberMuted: '#3D2C20',
+            terracotta: '#BA361A',
+            terracottaDark: '#932610',
+            ochre: '#DF9514',
+            ochreBright: '#F2AE2E',
+            savanna: '#3B662E',
+            bordo: '#6E1B1A',
+          },
+          fontFamily: {
+            sans: ['General Sans', 'GeneralSans-Variable', 'GeneralSans-Regular', 'sans-serif'],
+            display: ['GeneralSans-Extralight', 'General Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lenis, AOS & Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-linen text-umber selection:bg-terracotta selection:text-cardCream">
+
+  <!-- Subtle tactile paper texture -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Line -->
+  <div id="scroll-progress" class="scroll-progress-bar fixed top-0 left-0 right-0 h-[3px] bg-terracotta z-[120]"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header id="site-header" class="site-header sticky top-0 z-[100] border-b border-umber/15 bg-linen/90 backdrop-blur-md">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 min-h-[84px] py-4 flex items-center justify-between">
+      <!-- Brand Monogram (inspired by the Acholi hut stamp on logo-tag.jpg) -->
+      <a href="#inicio" data-scroll-to="#inicio" class="group flex items-center gap-4 focus:outline-none">
+        <span class="w-11 h-11 bg-terracotta text-cardCream flex items-center justify-center shadow-sm group-hover:bg-umber transition-colors duration-300">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11.5L12 4.5L21 11.5" />
+            <path d="M10.5 3.5L12 5L13.5 3.5" />
+            <path d="M5.5 10.5V19.5H18.5V10.5" />
+            <path d="M8.5 11.5L12 6.5L15.5 11.5" />
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span class="text-lg sm:text-xl font-semibold tracking-[-0.015em] leading-none text-umber">Acholi Friends</span>
+          <span class="text-xs font-medium uppercase tracking-[0.18em] text-terracotta mt-1 leading-none">Norte de Uganda</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-9 text-base sm:text-[17px] font-medium text-umber" aria-label="Navegação principal">
+        <a href="#missao" data-scroll-to="#missao" class="nav-link hover:text-terracotta transition-colors">A Missão</a>
+        <a href="#bolsas" data-scroll-to="#bolsas" class="nav-link hover:text-terracotta transition-colors">Acervo</a>
+        <a href="#impacto" data-scroll-to="#impacto" class="nav-link hover:text-terracotta transition-colors">Impacto</a>
+        <a href="#comprar" data-scroll-to="#comprar" class="nav-link hover:text-terracotta transition-colors">Como Comprar</a>
+      </nav>
+
+      <!-- Right CTA & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="https://www.instagram.com/dev.dm_05" target="_blank" rel="noopener"
+           class="hidden sm:inline-flex items-center gap-2.5 px-5 py-3 bg-umber text-cardCream text-sm font-semibold tracking-[0.06em] uppercase hover:bg-terracotta transition-all duration-300">
+          <span>@dev.dm_05</span>
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <button id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"
+                class="md:hidden w-11 h-11 border-2 border-umber/25 bg-cardCream flex flex-col items-center justify-center gap-[6px] focus:outline-none">
+          <span class="burger-line burger-line-1 w-5 h-[1.8px] bg-umber block"></span>
+          <span class="burger-line burger-line-2 w-5 h-[1.8px] bg-umber block"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer md:hidden absolute top-full left-0 right-0 bg-cardCream border-b-2 border-umber/20 px-6 py-8 shadow-2xl">
+      <nav class="flex flex-col space-y-5 text-2xl sm:text-3xl font-display-light">
+        <a href="#missao" data-scroll-to="#missao" class="mobile-link py-2 border-b border-umber/15 flex justify-between items-center">
+          <span class="font-normal">A Missão</span><span class="text-sm font-sans font-semibold tracking-[0.18em] text-terracotta">01</span>
+        </a>
+        <a href="#bolsas" data-scroll-to="#bolsas" class="mobile-link py-2 border-b border-umber/15 flex justify-between items-center">
+          <span class="font-normal">Acervo Disponível</span><span class="text-sm font-sans font-semibold tracking-[0.18em] text-terracotta">02</span>
+        </a>
+        <a href="#impacto" data-scroll-to="#impacto" class="mobile-link py-2 border-b border-umber/15 flex justify-between items-center">
+          <span class="font-normal">Impacto Humanitário</span><span class="text-sm font-sans font-semibold tracking-[0.18em] text-terracotta">03</span>
+        </a>
+        <a href="#comprar" data-scroll-to="#comprar" class="mobile-link py-2 border-b border-umber/15 flex justify-between items-center">
+          <span class="font-normal">Como Comprar</span><span class="text-sm font-sans font-semibold tracking-[0.18em] text-terracotta">04</span>
+        </a>
+      </nav>
+      <div class="mt-8 flex items-center justify-between gap-4">
+        <span class="text-sm font-medium uppercase tracking-[0.12em] text-umberMuted">Pedidos pelo Direct</span>
+        <a href="https://www.instagram.com/dev.dm_05" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 px-5 py-3 bg-terracotta text-cardCream text-sm font-semibold uppercase tracking-[0.1em]">
+          <span>@dev.dm_05</span>
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M12 4H5.5M12 4V10.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section id="inicio" class="pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-18 lg:pb-28">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+
+          <!-- Editorial Copy Column -->
+          <div class="lg:col-span-7 flex flex-col justify-between lg:pr-4">
+            <div>
+              <!-- Eyebrow Metadata -->
+              <div class="hero-meta inline-flex items-center gap-3 px-4 py-2 bg-sand border border-umber/15 mb-7">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+                <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-terracotta">
+                  Tribo Acholi · Norte de Uganda · Edições 1:1
+                </span>
+              </div>
+
+              <!-- Monumental General Sans Extralight Headline -->
+              <h1 class="font-display-light text-[3rem] sm:text-[4.3rem] lg:text-[5.2rem] xl:text-[5.75rem] leading-[1.02] text-umber">
+                <span class="line-mask"><span class="line-inner hero-line">Bolsas africanas</span></span>
+                <span class="line-mask"><span class="line-inner hero-line">feitas <em class="font-display-italic text-terracotta">à mão</em> com</span></span>
+                <span class="line-mask"><span class="line-inner hero-line">propósito real.</span></span>
+              </h1>
+
+              <!-- Lead Paragraph (Larger & Higher Contrast) -->
+              <p class="hero-fade mt-8 text-lg sm:text-xl font-normal leading-[1.7] text-umber/90 max-w-[54ch]">
+                Cada bolsa é cortada e costurada manualmente pela comunidade Acholi, no norte de Uganda. Ao adquirir uma peça única, você garante diretamente alimento, água limpa, saúde e escola para quem a confeccionou.
+              </p>
+
+              <!-- Actions -->
+              <div class="hero-fade mt-10 flex flex-wrap items-center gap-5">
+                <a href="#bolsas" data-scroll-to="#bolsas"
+                   class="group inline-flex items-center gap-3.5 bg-terracotta text-cardCream px-8 py-4 text-sm sm:text-[15px] font-semibold uppercase tracking-[0.1em] shadow-md hover:bg-umber transition-colors duration-300">
+                  <span>Ver acervo disponível</span>
+                  <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+
+                <a href="#missao" data-scroll-to="#missao"
+                   class="inline-flex items-center gap-2 px-6 py-4 border-2 border-umber/30 bg-cardCream/70 text-sm sm:text-[15px] font-semibold uppercase tracking-[0.1em] text-umber hover:border-terracotta hover:text-terracotta transition-colors">
+                  <span>Conhecer a história</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Vibrant Architectural Metrics Strip -->
+            <div class="hero-fade mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+              <div class="bg-cardCream border-l-4 border-terracotta p-5 shadow-sm">
+                <div class="font-display-light text-4xl sm:text-[2.75rem] leading-none text-terracotta font-light">100%</div>
+                <p class="mt-2.5 text-[15px] sm:text-base font-normal leading-[1.5] text-umber/90">
+                  da renda destinada a recursos básicos para a tribo Acholi.
+                </p>
+              </div>
+              <div class="bg-cardCream border-l-4 border-ochre p-5 shadow-sm">
+                <div class="font-display-light text-4xl sm:text-[2.75rem] leading-none text-umber font-light">1 : 1</div>
+                <p class="mt-2.5 text-[15px] sm:text-base font-normal leading-[1.5] text-umber/90">
+                  cada estampa é única: quando vende, não volta igual.
+                </p>
+              </div>
+              <div class="bg-cardCream border-l-4 border-savanna p-5 shadow-sm">
+                <div class="font-display-light text-4xl sm:text-[2.75rem] leading-none text-savanna font-light">Manual</div>
+                <p class="mt-2.5 text-[15px] sm:text-base font-normal leading-[1.5] text-umber/90">
+                  tecidos africanos autênticos costurados à mão.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Photo Composition Column -->
+          <div class="lg:col-span-5 relative">
+            <div id="hero-media" class="relative ml-auto w-full max-w-[500px]">
+              <!-- Warm Ochre Offset Accent Block -->
+              <div class="hidden sm:block absolute -top-3 -right-3 inset-0 bg-ochre/35 border border-ochre/50 translate-x-3 translate-y-3 pointer-events-none"></div>
+
+              <!-- Primary Portrait Frame: Authentic Handmade Tag -->
+              <div class="editorial-frame relative aspect-[3/4] w-full border-2 border-umber/20 shadow-2xl">
+                <img src="assets/logo-tag.jpg"
+                     alt="Etiqueta artesanal Acholi Friends em papel texturizado com mapa da África e cabana tradicional: Handmade for humanitarian aid"
+                     data-parallax="0.08"
+                     class="w-full h-[110%] -mt-[5%] object-cover object-center">
+              </div>
+
+              <!-- High-Contrast Editorial Caption Card -->
+              <div class="hero-fade sm:absolute sm:-bottom-6 sm:-left-8 mt-4 sm:mt-0 bg-umber text-cardCream border-l-4 border-ochreBright p-6 sm:max-w-[320px] shadow-2xl">
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-ochreBright font-semibold mb-2">
+                  <span>Selo de Origem</span>
+                  <span>Uganda · 02°46′N</span>
+                </div>
+                <p class="text-[15px] sm:text-base font-normal leading-[1.55] text-cardCream/95">
+                  <em class="italic text-ochreBright">“Handmade for humanitarian aid.”</em> — Etiqueta em papel artesanal que acompanha cada peça.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIBRANT TERRACOTTA MARQUEE BAND ================= -->
+    <div class="marquee-wrap bg-terracotta text-cardCream border-y-2 border-umber/20 py-5">
+      <div id="marquee-track" class="marquee-track flex items-center gap-10 text-sm sm:text-base uppercase tracking-[0.2em]">
+        <span class="font-semibold text-ochreBright">Handmade for humanitarian aid</span>
+        <span class="text-ochreBright">◆</span>
+        <span class="font-medium">Tribo Acholi · Norte de Uganda</span>
+        <span class="text-ochreBright">◆</span>
+        <span class="font-semibold text-ochreBright">Peças únicas 1:1</span>
+        <span class="text-ochreBright">◆</span>
+        <span class="font-medium">100% da renda revertida em dignidade</span>
+        <span class="text-ochreBright">◆</span>
+        <span class="font-semibold text-ochreBright">Envio para todo o Brasil</span>
+        <span class="text-ochreBright">◆</span>
+        <span class="font-medium">Tecidos africanos autênticos</span>
+        <span class="text-ochreBright">◆</span>
+        <span class="font-semibold text-ochreBright">Handmade for humanitarian aid</span>
+        <span class="text-ochreBright">◆</span>
+        <span class="font-medium">Tribo Acholi · Norte de Uganda</span>
+        <span class="text-ochreBright">◆</span>
+        <span class="font-semibold text-ochreBright">Peças únicas 1:1</span>
+        <span class="text-ochreBright">◆</span>
+        <span class="font-medium">100% da renda revertida em dignidade</span>
+        <span class="text-ochreBright">◆</span>
+        <span class="font-semibold text-ochreBright">Envio para todo o Brasil</span>
+        <span class="text-ochreBright">◆</span>
+        <span class="font-medium">Tecidos africanos autênticos</span>
+        <span class="text-ochreBright">◆</span>
+      </div>
+    </div>
+
+    <!-- ================= 01 / MISSÃO (WARM SAND SECTION) ================= -->
+    <section id="missao" class="bg-sand py-20 sm:py-28 lg:py-32 border-b border-umber/15">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+
+          <!-- Left Section Index -->
+          <div class="lg:col-span-3" data-aos="fade-up" data-aos-duration="800">
+            <div class="lg:sticky lg:top-28">
+              <span class="inline-block px-3.5 py-1.5 bg-terracotta text-cardCream text-xs sm:text-sm font-semibold uppercase tracking-[0.16em]">
+                01 / Nossa Missão
+              </span>
+              <div class="w-12 h-[2px] bg-terracotta my-5"></div>
+              <p class="text-base sm:text-[17px] font-medium text-umber leading-relaxed">
+                Comunidade Acholi<br>
+                Região Norte, Uganda<br>
+                <span class="font-normal text-umberMuted">Costura tradicional &amp; apoio humanitário direto</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Editorial Content & Photography -->
+          <div class="lg:col-span-9">
+            <h2 data-aos="fade-up" data-aos-duration="900"
+                class="font-display-light text-[2.5rem] sm:text-[3.5rem] lg:text-[4.25rem] leading-[1.06] text-umber max-w-[20ch]">
+              Mais que bolsas, é <em class="font-display-italic text-terracotta">dignidade</em> tecida entre gerações.
+            </h2>
+
+            <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 text-lg sm:text-[19.5px] font-normal leading-[1.72] text-umber/90"
+                 data-aos="fade-up" data-aos-delay="100" data-aos-duration="900">
+              <p>
+                O povo Acholi vive no norte de Uganda, uma região historicamente marcada por décadas de conflito e escassez severa de recursos. Ali, a arte de trabalhar tecidos vibrantes é passada de geração em geração como expressão cultural e força coletiva.
+              </p>
+              <p>
+                Hoje, esse ofício artesanal é também uma ponte real para a sobrevivência. Cada venda transforma-se em comida, água potável, remédios e material escolar para as famílias da tribo. Você segura, nas mãos, o trabalho e a esperança de quem a fez.
+              </p>
+            </div>
+
+            <!-- Asymmetric Editorial Photo Diptych -->
+            <div class="mt-14 grid grid-cols-1 md:grid-cols-12 gap-7 items-end">
+              <figure class="md:col-span-8" data-aos="fade-up" data-aos-duration="950">
+                <div class="editorial-frame aspect-[4/3] border-2 border-umber/20 shadow-lg">
+                  <img src="assets/bolsa-tribal.png"
+                       alt="Coleção de bolsas artesanais da tribo Acholi em padronagem geométrica azul e amarela com etiquetas costuradas"
+                       data-parallax="0.06"
+                       class="w-full h-[112%] -mt-[4%] scale-[1.05] object-cover object-center">
+                </div>
+                <figcaption class="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-[15px] sm:text-base text-umber font-normal">
+                  <span>Padronagens africanas com alças amarráveis e etiqueta Acholi costurada à mão.</span>
+                  <span class="uppercase tracking-[0.15em] text-xs font-semibold text-terracotta">Série Norte</span>
+                </figcaption>
+              </figure>
+
+              <figure class="md:col-span-4" data-aos="fade-up" data-aos-delay="150" data-aos-duration="950">
+                <div class="editorial-frame aspect-[1/1] border-2 border-umber/20 shadow-lg">
+                  <img src="assets/trio-trotes.jpg"
+                       alt="Trio de mini totes com estampas botânicas e terrosas africanas"
+                       class="w-full h-full object-cover object-center">
+                </div>
+                <figcaption class="mt-3.5 text-[15px] sm:text-base text-umber font-normal">
+                  Recortes únicos de tecidos africanos em tiragem limitada.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 / ACERVO (SWIPER.JS SHOWCASE) ================= -->
+    <section id="bolsas" class="bg-linen py-20 sm:py-28 lg:py-32 swiper-wrapper-clip">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+
+        <!-- Header + Custom Swiper Controls -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14" data-aos="fade-up" data-aos-duration="850">
+          <div>
+            <span class="inline-block px-3.5 py-1.5 bg-ochre text-umber text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] mb-4">
+              02 / Coleção Disponível
+            </span>
+            <h2 class="font-display-light text-[2.6rem] sm:text-[3.6rem] lg:text-[4.3rem] leading-[1.04] text-umber">
+              Escolha a sua <em class="font-display-italic text-terracotta">peça única.</em>
+            </h2>
+            <p class="mt-4 text-lg sm:text-[19px] font-normal text-umber/85 max-w-[54ch] leading-relaxed">
+              Arraste para o lado ou use as setas para ver o acervo. Clique em <strong class="font-semibold text-terracotta">Reservar peça</strong> para copiar a mensagem e falar conosco no Instagram.
+            </p>
+          </div>
+        </div>
+
+        <!-- Swiper Container -->
+        <div id="collection-swiper" class="swiper acholi-swiper cursor-grab active:cursor-grabbing" data-aos="fade-up" data-aos-delay="100" data-aos-duration="950">
+          <div class="swiper-wrapper">
+
+            <!-- SLIDE 01 — Tote Violeta Real -->
+            <article class="swiper-slide group flex flex-col bg-cardCream border-2 border-umber/15 shadow-md">
+              <div class="editorial-frame aspect-[4/4.3] border-b-2 border-umber/15">
+                <img src="assets/bolsa-roxa.jpg"
+                     alt="Tote bag roxa com estampa floral africana dourada e alças pretas"
+                     class="zoom-on-hover w-full h-full object-cover object-center">
+                <div class="absolute top-4 left-4 bg-terracotta text-cardCream px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] shadow">
+                  Peça única · 01
+                </div>
+                <button type="button"
+                        data-zoom-src="assets/bolsa-roxa.jpg"
+                        data-zoom-title="Tote Violeta Real"
+                        data-zoom-price="R$ 95,00 + frete"
+                        data-zoom-desc="Estampa floral africana em tons de ouro sobre roxo profundo. Alças resistentes em preto, forrada, etiqueta Acholi original e fechamento com zíper."
+                        aria-label="Ampliar foto de Tote Violeta Real"
+                        class="btn-zoom swiper-no-swiping z-10 cursor-pointer absolute top-4 right-4 w-11 h-11 bg-cardCream border-2 border-umber/25 flex items-center justify-center text-umber shadow hover:bg-umber hover:text-cardCream transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M10 2H14V6M6 14H2V10M14 2L9.5 6.5M2 14L6.5 9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h3 class="text-2xl sm:text-[1.65rem] font-semibold tracking-[-0.015em] text-umber">Tote Violeta Real</h3>
+                    <span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-terracotta shrink-0">Com zíper</span>
+                  </div>
+                  <p class="mt-3 text-base sm:text-[17px] font-normal leading-[1.65] text-umber/85">
+                    Estampa floral em tons de ouro sobre roxo profundo. Alças resistentes em preto, forrada e com zíper — perfeita para o dia a dia.
+                  </p>
+                </div>
+
+                <div class="mt-7 pt-5 border-t border-umber/15 flex items-center justify-between gap-4 flex-wrap">
+                  <div>
+                    <span class="block text-3xl sm:text-[2.1rem] font-semibold leading-none text-terracotta">R$ 95,00</span>
+                    <span class="block mt-1.5 text-sm font-medium text-umberMuted">+ frete · edição única</span>
+                  </div>
+                  <button type="button" data-bolsa="Tote Violeta Real"
+                          class="btn-quero inline-flex items-center gap-2.5 px-5 py-3.5 bg-terracotta text-cardCream text-sm font-semibold uppercase tracking-[0.1em] hover:bg-umber transition-colors duration-300">
+                    <span>Reservar peça</span>
+                    <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M12 4H5.5M12 4V10.5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- SLIDE 02 — Mini Totes Estampadas -->
+            <article class="swiper-slide group flex flex-col bg-cardCream border-2 border-umber/15 shadow-md">
+              <div class="editorial-frame aspect-[4/4.3] border-b-2 border-umber/15">
+                <img src="assets/trio-trotes.jpg"
+                     alt="Trio de mini tote bags com estampas africanas botânicas e geométricas"
+                     class="zoom-on-hover w-full h-full object-cover object-center">
+                <div class="absolute top-4 left-4 bg-ochre text-umber px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] shadow">
+                  Kit ou avulsa · 02
+                </div>
+                <button type="button"
+                        data-zoom-src="assets/trio-trotes.jpg"
+                        data-zoom-title="Mini Totes Estampadas"
+                        data-zoom-price="R$ 45,00 cada · Kit: R$ 120,00"
+                        data-zoom-desc="Trio de mini totes em estampas de folhagens vibrantes e tons terrosos. Ideais como nécessaire, presente autoral ou bolsa de mão leve."
+                        aria-label="Ampliar foto de Mini Totes Estampadas"
+                        class="btn-zoom swiper-no-swiping z-10 cursor-pointer absolute top-4 right-4 w-11 h-11 bg-cardCream border-2 border-umber/25 flex items-center justify-center text-umber shadow hover:bg-umber hover:text-cardCream transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M10 2H14V6M6 14H2V10M14 2L9.5 6.5M2 14L6.5 9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h3 class="text-2xl sm:text-[1.65rem] font-semibold tracking-[-0.015em] text-umber">Mini Totes Estampadas</h3>
+                    <span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-savanna shrink-0">3 opções</span>
+                  </div>
+                  <p class="mt-3 text-base sm:text-[17px] font-normal leading-[1.65] text-umber/85">
+                    Trio de mini totes em estampas de folhagens e tons terrosos. Ideais como nécessaire, presente especial ou bolsa leve de ombro.
+                  </p>
+                </div>
+
+                <div class="mt-7 pt-5 border-t border-umber/15 flex items-center justify-between gap-4 flex-wrap">
+                  <div>
+                    <span class="block text-3xl sm:text-[2.1rem] font-semibold leading-none text-terracotta">R$ 45,00</span>
+                    <span class="block mt-1.5 text-sm font-medium text-umberMuted">cada · kit c/ 3: R$ 120,00</span>
+                  </div>
+                  <button type="button" data-bolsa="Mini Tote Estampada"
+                          class="btn-quero inline-flex items-center gap-2.5 px-5 py-3.5 bg-terracotta text-cardCream text-sm font-semibold uppercase tracking-[0.1em] hover:bg-umber transition-colors duration-300">
+                    <span>Reservar peça</span>
+                    <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M12 4H5.5M12 4V10.5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- SLIDE 03 — Bolsa Tribal Azul (Alça Nó) -->
+            <article class="swiper-slide group flex flex-col bg-cardCream border-2 border-umber/15 shadow-md">
+              <div class="editorial-frame aspect-[4/4.3] border-b-2 border-umber/15">
+                <img src="assets/bolsa-tribal.png"
+                     alt="Bolsas de ombro artesanais com estampa geométrica azul, amarela e preta e alças amarráveis"
+                     class="zoom-on-hover w-full h-full object-cover object-center">
+                <div class="absolute top-4 left-4 z-10 pointer-events-none bg-umber text-ochreBright px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] shadow">
+                  Best-seller · 03
+                </div>
+                <button type="button"
+                        data-zoom-src="assets/bolsa-tribal.png"
+                        data-zoom-title="Bolsa Tribal Azul"
+                        data-zoom-price="R$ 110,00 + frete"
+                        data-zoom-desc="Estampa geométrica tribal em azul intenso, amarelo-sol e preto, com alça de ombro amarrável em algodão e etiqueta artesanal Acholi."
+                        aria-label="Ampliar foto de Bolsa Tribal Azul"
+                        class="btn-zoom swiper-no-swiping z-10 cursor-pointer absolute top-4 right-4 w-11 h-11 bg-cardCream border-2 border-umber/25 flex items-center justify-center text-umber shadow hover:bg-umber hover:text-cardCream transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M10 2H14V6M6 14H2V10M14 2L9.5 6.5M2 14L6.5 9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h3 class="text-2xl sm:text-[1.65rem] font-semibold tracking-[-0.015em] text-umber">Bolsa Tribal Azul</h3>
+                    <span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-terracotta shrink-0">Alça amarrável</span>
+                  </div>
+                  <p class="mt-3 text-base sm:text-[17px] font-normal leading-[1.65] text-umber/85">
+                    Estampa geométrica tribal em azul, amarelo e preto, com bolso frontal e alça de ombro ajustável em nó. Uma peça marcante.
+                  </p>
+                </div>
+
+                <div class="mt-7 pt-5 border-t border-umber/15 flex items-center justify-between gap-4 flex-wrap">
+                  <div>
+                    <span class="block text-3xl sm:text-[2.1rem] font-semibold leading-none text-terracotta">R$ 110,00</span>
+                    <span class="block mt-1.5 text-sm font-medium text-umberMuted">+ frete · edição única</span>
+                  </div>
+                  <button type="button" data-bolsa="Bolsa Tribal Azul"
+                          class="btn-quero inline-flex items-center gap-2.5 px-5 py-3.5 bg-terracotta text-cardCream text-sm font-semibold uppercase tracking-[0.1em] hover:bg-umber transition-colors duration-300">
+                    <span>Reservar peça</span>
+                    <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M12 4H5.5M12 4V10.5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- SLIDE 04 — Bolsa Bordô Mudcloth -->
+            <article class="swiper-slide group flex flex-col bg-cardCream border-2 border-umber/15 shadow-md">
+              <div class="editorial-frame aspect-[4/4.3] border-b-2 border-umber/15">
+                <img src="assets/missao.jpg"
+                     alt="Bolsa bordô com estampa mudcloth africana e alça amarrável verde-limão"
+                     class="zoom-on-hover w-full h-full object-cover object-center">
+                <div class="absolute top-4 left-4 bg-bordo text-cardCream px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] shadow">
+                  Peça única · 04
+                </div>
+                <button type="button"
+                        data-zoom-src="assets/missao.jpg"
+                        data-zoom-title="Bolsa Bordô Mudcloth"
+                        data-zoom-price="R$ 110,00 + frete"
+                        data-zoom-desc="Estampa inspirada no mudcloth africano em bordô profundo, creme e ocre, contrastada por alça amarrável verde-limão. Leve, orgânica e versátil."
+                        aria-label="Ampliar foto de Bolsa Bordô Mudcloth"
+                        class="btn-zoom swiper-no-swiping z-10 cursor-pointer absolute top-4 right-4 w-11 h-11 bg-cardCream border-2 border-umber/25 flex items-center justify-center text-umber shadow hover:bg-umber hover:text-cardCream transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M10 2H14V6M6 14H2V10M14 2L9.5 6.5M2 14L6.5 9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h3 class="text-2xl sm:text-[1.65rem] font-semibold tracking-[-0.015em] text-umber">Bolsa Bordô Mudcloth</h3>
+                    <span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-savanna shrink-0">Alça em nó</span>
+                  </div>
+                  <p class="mt-3 text-base sm:text-[17px] font-normal leading-[1.65] text-umber/85">
+                    Estampa inspirada no mudcloth africano em bordô, creme e ocre, com alça amarrável verde-limão. Versátil e super leve.
+                  </p>
+                </div>
+
+                <div class="mt-7 pt-5 border-t border-umber/15 flex items-center justify-between gap-4 flex-wrap">
+                  <div>
+                    <span class="block text-3xl sm:text-[2.1rem] font-semibold leading-none text-terracotta">R$ 110,00</span>
+                    <span class="block mt-1.5 text-sm font-medium text-umberMuted">+ frete · edição única</span>
+                  </div>
+                  <button type="button" data-bolsa="Bolsa Bordô Mudcloth"
+                          class="btn-quero inline-flex items-center gap-2.5 px-5 py-3.5 bg-terracotta text-cardCream text-sm font-semibold uppercase tracking-[0.1em] hover:bg-umber transition-colors duration-300">
+                    <span>Reservar peça</span>
+                    <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M12 4H5.5M12 4V10.5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- SLIDE 05 — Bolsa Tribal Losango -->
+            <article class="swiper-slide group flex flex-col bg-cardCream border-2 border-umber/15 shadow-md">
+              <div class="editorial-frame aspect-[4/4.3] border-b-2 border-umber/15">
+                <img src="assets/bolsa-bordo.jpg"
+                     alt="Bolsa de ombro africana geométrica em azul, amarelo e preto com losango central e alça preta"
+                     class="zoom-on-hover w-full h-full object-cover object-center">
+                <div class="absolute top-4 left-4 bg-terracotta text-cardCream px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] shadow">
+                  Peça única · 05
+                </div>
+                <button type="button"
+                        data-zoom-src="assets/bolsa-bordo.jpg"
+                        data-zoom-title="Bolsa Tribal Losango"
+                        data-zoom-price="R$ 110,00 + frete"
+                        data-zoom-desc="Padronagem gráfica africana em azul royal, amarelo e preto com medalhão central em losango, fechamento superior com zíper e alça de ombro preta."
+                        aria-label="Ampliar foto de Bolsa Tribal Losango"
+                        class="btn-zoom swiper-no-swiping z-10 cursor-pointer absolute top-4 right-4 w-11 h-11 bg-cardCream border-2 border-umber/25 flex items-center justify-center text-umber shadow hover:bg-umber hover:text-cardCream transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M10 2H14V6M6 14H2V10M14 2L9.5 6.5M2 14L6.5 9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h3 class="text-2xl sm:text-[1.65rem] font-semibold tracking-[-0.015em] text-umber">Bolsa Tribal Losango</h3>
+                    <span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-terracotta shrink-0">Alça clássica</span>
+                  </div>
+                  <p class="mt-3 text-base sm:text-[17px] font-normal leading-[1.65] text-umber/85">
+                    Padronagem gráfica em azul, amarelo e preto com losango central, fechamento em zíper e alça de ombro estruturada em preto.
+                  </p>
+                </div>
+
+                <div class="mt-7 pt-5 border-t border-umber/15 flex items-center justify-between gap-4 flex-wrap">
+                  <div>
+                    <span class="block text-3xl sm:text-[2.1rem] font-semibold leading-none text-terracotta">R$ 110,00</span>
+                    <span class="block mt-1.5 text-sm font-medium text-umberMuted">+ frete · edição única</span>
+                  </div>
+                  <button type="button" data-bolsa="Bolsa Tribal Losango"
+                          class="btn-quero inline-flex items-center gap-2.5 px-5 py-3.5 bg-terracotta text-cardCream text-sm font-semibold uppercase tracking-[0.1em] hover:bg-umber transition-colors duration-300">
+                    <span>Reservar peça</span>
+                    <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M12 4H5.5M12 4V10.5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Swiper Progress Bar -->
+          <div class="mt-10">
+            <div class="swiper-pagination acholi-progress"></div>
+          </div>
+        </div>
+
+        <!-- Vibrant Ochre Bespoke Strip -->
+        <div class="mt-16 p-8 sm:p-11 bg-ochre text-umber border-2 border-umber/20 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-8"
+             data-aos="fade-up" data-aos-duration="850">
+          <div>
+            <span class="text-xs sm:text-sm uppercase tracking-[0.18em] text-umber font-semibold">Atendimento personalizado</span>
+            <h3 class="mt-2 font-display-light text-3xl sm:text-4xl text-umber leading-tight">
+              Não achou a sua estampa? <em class="font-display-italic font-medium">Nós fazemos sob medida.</em>
+            </h3>
+            <p class="mt-2.5 text-base sm:text-lg font-normal text-umber/90">
+              Conte o que procura no Instagram e enviaremos fotos das peças recém-chegadas de Uganda.
+            </p>
+          </div>
+          <a href="https://www.instagram.com/dev.dm_05" target="_blank" rel="noopener"
+             class="shrink-0 self-start lg:self-center inline-flex items-center gap-3 px-7 py-4 bg-umber text-cardCream text-sm sm:text-[15px] font-semibold uppercase tracking-[0.12em] hover:bg-terracotta transition-colors duration-300">
+            <span>Chamar no Instagram</span>
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M12 4H5.5M12 4V10.5"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 03 / IMPACTO (DEEP EBONY & LUMINOUS GOLD) ================= -->
+    <section id="impacto" class="bg-umber text-cardCream py-20 sm:py-28 lg:py-32 border-t-4 border-terracotta">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+          <!-- Left Column -->
+          <div class="lg:col-span-5" data-aos="fade-up" data-aos-duration="900">
+            <span class="inline-block px-3.5 py-1.5 bg-terracotta text-cardCream text-xs sm:text-sm font-semibold uppercase tracking-[0.16em]">
+              03 / O Seu Impacto
+            </span>
+            <h2 class="mt-5 font-display-light text-[2.5rem] sm:text-[3.5rem] lg:text-[4.1rem] leading-[1.06] text-cardCream">
+              O que a sua compra <em class="font-display-italic text-ochreBright">vira</em> na prática.
+            </h2>
+            <p class="mt-6 text-lg sm:text-[19px] font-normal leading-[1.7] text-cardCream/90 max-w-[44ch]">
+              Sem intermediários comerciais: 100% da receita obtida com cada bolsa retorna diretamente para suprir necessidades vitais das famílias artesãs no norte de Uganda.
+            </p>
+
+            <!-- Mini Editorial Seal -->
+            <div class="mt-10 pt-8 border-t border-cardCream/20 flex items-center gap-5">
+              <img src="assets/logo-tag.jpg" alt="Detalhe da tag Acholi Friends"
+                   class="w-20 h-24 object-cover border-2 border-ochreBright/60 shrink-0">
+              <div>
+                <div class="text-xs sm:text-sm uppercase tracking-[0.16em] text-ochreBright font-semibold">Compromisso Integral</div>
+                <p class="mt-1.5 text-base font-normal text-cardCream/90 leading-relaxed">
+                  Cada peça vendida financia cestas básicas, água limpa, material escolar e remédios essenciais.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: High-Contrast 2x2 Impact Grid -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-cardCream/20">
+
+            <!-- Pillar 01 -->
+            <div class="p-8 sm:p-10 border-r border-b border-cardCream/20 bg-white/[0.03] flex flex-col justify-between min-h-[250px]"
+                 data-aos="fade-up" data-aos-delay="50" data-aos-duration="850">
+              <div class="flex items-center justify-between">
+                <span class="font-display-light text-4xl text-ochreBright">01</span>
+                <svg class="w-8 h-8 text-ochreBright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M4 13C4 17.4183 7.58172 21 12 21C16.4183 21 20 17.4183 20 13H4Z" />
+                  <path d="M7 9.5C7 8 8.5 7 8.5 5.5M12 9.5C12 8 13.5 7 13.5 5.5M17 9.5C17 8 18.5 7 18.5 5.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="mt-8">
+                <h3 class="text-2xl font-semibold tracking-[-0.01em] text-cardCream">Comida</h3>
+                <p class="mt-2.5 text-base sm:text-[17px] font-normal leading-[1.65] text-cardCream/85">
+                  Cestas básicas, grãos e nutrição diária garantida para as famílias da tribo Acholi.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pillar 02 -->
+            <div class="p-8 sm:p-10 border-r border-b border-cardCream/20 bg-white/[0.03] flex flex-col justify-between min-h-[250px]"
+                 data-aos="fade-up" data-aos-delay="120" data-aos-duration="850">
+              <div class="flex items-center justify-between">
+                <span class="font-display-light text-4xl text-ochreBright">02</span>
+                <svg class="w-8 h-8 text-ochreBright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 3.5C12 3.5 6 10.2 6 14.5C6 17.8137 8.68629 20.5 12 20.5C15.3137 20.5 18 17.8137 18 14.5C18 10.2 12 3.5 12 3.5Z" />
+                </svg>
+              </div>
+              <div class="mt-8">
+                <h3 class="text-2xl font-semibold tracking-[-0.01em] text-cardCream">Água Limpa</h3>
+                <p class="mt-2.5 text-base sm:text-[17px] font-normal leading-[1.65] text-cardCream/85">
+                  Acesso contínuo a água potável segura, reservatórios limpos e filtros comunitários.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pillar 03 -->
+            <div class="p-8 sm:p-10 border-r border-b border-cardCream/20 bg-white/[0.03] flex flex-col justify-between min-h-[250px]"
+                 data-aos="fade-up" data-aos-delay="190" data-aos-duration="850">
+              <div class="flex items-center justify-between">
+                <span class="font-display-light text-4xl text-ochreBright">03</span>
+                <svg class="w-8 h-8 text-ochreBright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M4 5.5C4 4.67157 4.67157 4 5.5 4H11C11.5523 4 12 4.44772 12 5V19.5C12 18.6716 11.3284 18 10.5 18H5.5C4.67157 18 4 18.6716 4 19.5V5.5Z"/>
+                  <path d="M20 5.5C20 4.67157 19.3284 4 18.5 4H13C12.4477 4 12 4.44772 12 5V19.5C12 18.6716 12.6716 18 13.5 18H18.5C19.3284 18 20 18.6716 20 19.5V5.5Z"/>
+                </svg>
+              </div>
+              <div class="mt-8">
+                <h3 class="text-2xl font-semibold tracking-[-0.01em] text-cardCream">Educação</h3>
+                <p class="mt-2.5 text-base sm:text-[17px] font-normal leading-[1.65] text-cardCream/85">
+                  Cadernos, livros e material escolar completo para manter as crianças estudando.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pillar 04 -->
+            <div class="p-8 sm:p-10 border-r border-b border-cardCream/20 bg-white/[0.03] flex flex-col justify-between min-h-[250px]"
+                 data-aos="fade-up" data-aos-delay="260" data-aos-duration="850">
+              <div class="flex items-center justify-between">
+                <span class="font-display-light text-4xl text-ochreBright">04</span>
+                <svg class="w-8 h-8 text-ochreBright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 7V17M7 12H17" stroke-linecap="round"/>
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                </svg>
+              </div>
+              <div class="mt-8">
+                <h3 class="text-2xl font-semibold tracking-[-0.01em] text-cardCream">Saúde</h3>
+                <p class="mt-2.5 text-base sm:text-[17px] font-normal leading-[1.65] text-cardCream/85">
+                  Remédios essenciais, higiene e cuidados básicos de saúde para toda a comunidade.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 / COMO COMPRAR ================= -->
+    <section id="comprar" class="bg-linen py-20 sm:py-28 lg:py-32">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+          <!-- Left: 3-Step Editorial Ledger -->
+          <div class="lg:col-span-7">
+            <div data-aos="fade-up" data-aos-duration="850">
+              <span class="inline-block px-3.5 py-1.5 bg-terracotta text-cardCream text-xs sm:text-sm font-semibold uppercase tracking-[0.16em]">
+                04 / Como Comprar
+              </span>
+              <h2 class="mt-4 font-display-light text-[2.5rem] sm:text-[3.5rem] lg:text-[4.1rem] leading-[1.06] text-umber">
+                Simples, direto <em class="font-display-italic text-terracotta">e humano.</em>
+              </h2>
+            </div>
+
+            <div class="mt-12 divide-y-2 divide-umber/15 border-y-2 border-umber/15">
+              <div class="py-8 flex gap-6 sm:gap-10 items-start" data-aos="fade-up" data-aos-delay="50" data-aos-duration="800">
+                <span class="font-display-light text-4xl sm:text-5xl text-terracotta leading-none shrink-0 w-12">01</span>
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-semibold text-umber">Escolha sua bolsa no acervo</h3>
+                  <p class="mt-2 text-base sm:text-[18px] font-normal leading-[1.7] text-umber/85 max-w-[48ch]">
+                    Navegue pela coleção acima e clique em <strong class="font-semibold text-terracotta">Reservar peça</strong> — a mensagem com o nome do modelo é copiada automaticamente.
+                  </p>
+                </div>
+              </div>
+
+              <div class="py-8 flex gap-6 sm:gap-10 items-start" data-aos="fade-up" data-aos-delay="120" data-aos-duration="800">
+                <span class="font-display-light text-4xl sm:text-5xl text-terracotta leading-none shrink-0 w-12">02</span>
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-semibold text-umber">Chame no Instagram</h3>
+                  <p class="mt-2 text-base sm:text-[18px] font-normal leading-[1.7] text-umber/85 max-w-[48ch]">
+                    Envie uma DM para <strong class="font-semibold text-umber">@dev.dm_05</strong> colando a mensagem e informando seu CEP para cálculo do frete.
+                  </p>
+                </div>
+              </div>
+
+              <div class="py-8 flex gap-6 sm:gap-10 items-start" data-aos="fade-up" data-aos-delay="190" data-aos-duration="800">
+                <span class="font-display-light text-4xl sm:text-5xl text-terracotta leading-none shrink-0 w-12">03</span>
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-semibold text-umber">Receba em casa e faça a diferença</h3>
+                  <p class="mt-2 text-base sm:text-[18px] font-normal leading-[1.7] text-umber/85 max-w-[48ch]">
+                    Confirmamos pagamento e envio para todo o Brasil. Cada compra vira recursos básicos para a tribo Acholi.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Vibrant Terracotta Direct Channel Card -->
+          <div class="lg:col-span-5 lg:mt-10" data-aos="fade-up" data-aos-delay="150" data-aos-duration="950">
+            <div class="bg-terracotta text-cardCream p-8 sm:p-11 border-t-8 border-ochreBright shadow-2xl relative overflow-hidden">
+              <div class="flex items-center justify-between text-xs sm:text-sm uppercase tracking-[0.18em] text-ochreBright font-semibold">
+                <span>Pedidos e Dúvidas</span>
+                <span>Todo o Brasil</span>
+              </div>
+
+              <div class="mt-8 font-display-light text-4xl sm:text-5xl tracking-tight text-cardCream">
+                @dev.dm_05
+              </div>
+
+              <p class="mt-5 text-base sm:text-[18px] font-normal leading-[1.7] text-cardCream/95">
+                Atendimento direto pelo Instagram. Tire dúvidas sobre tamanhos, forros, estampas disponíveis e prazos de entrega para o seu CEP.
+              </p>
+
+              <div class="mt-9 pt-7 border-t border-cardCream/25 flex flex-col sm:flex-row gap-3.5">
+                <a href="https://www.instagram.com/dev.dm_05" target="_blank" rel="noopener"
+                   class="inline-flex items-center justify-center gap-2.5 bg-cardCream text-umber px-6 py-4 text-sm sm:text-[15px] font-semibold uppercase tracking-[0.1em] hover:bg-umber hover:text-cardCream transition-colors duration-300">
+                  <span>Chamar no Direct</span>
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M12 4H5.5M12 4V10.5"/></svg>
+                </a>
+                <button id="copy-handle-btn" type="button"
+                        class="inline-flex items-center justify-center gap-2 border-2 border-cardCream/50 text-cardCream px-5 py-4 text-sm sm:text-[15px] font-semibold uppercase tracking-[0.1em] hover:bg-cardCream/15 transition-colors duration-300">
+                  <span>Copiar @</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER (DEEP EARTH & SOLAR OCHRE) ================= -->
+  <footer class="border-t-4 border-ochre bg-[#23150D] text-cardCream pt-16 pb-12 overflow-hidden">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-cardCream/15">
+        <div>
+          <span class="text-xl font-semibold tracking-[-0.01em] text-cardCream">Acholi Friends</span>
+          <p class="mt-1.5 text-base font-normal text-cardCream/80">
+            Handmade for humanitarian aid · Norte de Uganda
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap gap-8 text-base font-medium text-cardCream/90" aria-label="Links do rodapé">
+          <a href="#missao" data-scroll-to="#missao" class="nav-link hover:text-ochreBright">A Missão</a>
+          <a href="#bolsas" data-scroll-to="#bolsas" class="nav-link hover:text-ochreBright">Acervo</a>
+          <a href="#impacto" data-scroll-to="#impacto" class="nav-link hover:text-ochreBright">Impacto</a>
+          <a href="#comprar" data-scroll-to="#comprar" class="nav-link hover:text-ochreBright">Como Comprar</a>
+          <a href="https://www.instagram.com/dev.dm_05" target="_blank" rel="noopener" class="nav-link font-semibold text-ochreBright">Instagram ↗</a>
+        </nav>
+      </div>
+
+      <!-- Editorial Display Signature -->
+      <div class="pt-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="font-display-light text-[13.5vw] sm:text-[9.5vw] lg:text-[7.5rem] leading-[0.86] tracking-[-0.04em] text-ochreBright select-none">
+          Acholi Friends
+        </div>
+        <p class="text-sm sm:text-base font-normal text-cardCream/80 sm:text-right pb-1">
+          Peças artesanais únicas · 100% revertido à comunidade Acholi
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Direct Button -->
+  <a href="https://www.instagram.com/dev.dm_05" target="_blank" rel="noopener" aria-label="Conversar no Instagram @dev.dm_05"
+     class="fixed right-5 bottom-5 z-[95] group flex items-center gap-2.5 bg-terracotta text-cardCream px-5 py-3.5 border-2 border-cardCream/25 shadow-2xl hover:bg-umber transition-colors duration-300">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+      <circle cx="12" cy="12" r="4.2"></circle>
+      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] hidden sm:inline">Direct</span>
+  </a>
+
+  <!-- Editorial Lightbox Modal -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title"
+       class="lightbox-backdrop fixed inset-0 z-[150] bg-umber/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+    <div class="lightbox-panel bg-cardCream text-umber max-w-4xl w-full border-2 border-umber/25 grid grid-cols-1 md:grid-cols-12 overflow-hidden shadow-2xl">
+      <div id="lightbox-stage" class="md:col-span-7 bg-sand max-h-[65vh] md:max-h-[80vh] overflow-hidden relative cursor-zoom-in select-none">
+        <img id="lightbox-img" src="assets/bolsa-roxa.jpg" alt="" class="w-full h-full object-cover transition-transform duration-300 ease-out">
+        <span class="pointer-events-none absolute bottom-3 left-3 bg-umber/80 text-cardCream px-3 py-1 text-xs font-medium tracking-wide">
+          Clique na foto para aproximar
+        </span>
+      </div>
+      <div class="md:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">Detalhe da peça</span>
+            <button id="lightbox-close" type="button" aria-label="Fechar visualização"
+                    class="w-10 h-10 border-2 border-umber/20 flex items-center justify-center hover:bg-umber hover:text-cardCream transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <h3 id="lightbox-title" class="mt-5 text-3xl sm:text-4xl font-semibold text-umber leading-tight"></h3>
+          <div id="lightbox-price" class="mt-2.5 text-lg font-semibold text-terracotta"></div>
+          <p id="lightbox-desc" class="mt-4 text-base sm:text-[17px] font-normal leading-[1.7] text-umber/85"></p>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-umber/15">
+          <button id="lightbox-reserve" type="button" data-bolsa=""
+                  class="btn-quero w-full inline-flex items-center justify-center gap-2.5 bg-terracotta text-cardCream px-6 py-4 text-sm font-semibold uppercase tracking-[0.12em] hover:bg-umber transition-colors">
+            <span>Reservar pelo Instagram</span>
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M12 4H5.5M12 4V10.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Toast -->
+  <div id="toast" role="status" aria-live="polite"
+       class="editorial-toast fixed left-1/2 bottom-6 z-[200] bg-umber text-cardCream border-2 border-ochreBright px-6 py-4 shadow-2xl flex items-center gap-4 w-[min(92vw,480px)]">
+    <span class="w-6 h-6 rounded-full bg-terracotta flex items-center justify-center shrink-0">
+      <svg class="w-3.5 h-3.5 text-cardCream" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M3 8.5L6.5 12L13 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span id="toast-text" class="text-base font-normal leading-snug">
+      Mensagem copiada. Cole na DM para finalizar seu pedido.
+    </span>
+  </div>
+
+  <!-- ================= LIBRARIES (Lenis, AOS, GSAP, Swiper.js) ================= -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

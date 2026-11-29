@@ -1,0 +1,320 @@
+/* ==========================================================================
+   ACHOLI FRIENDS — Editorial Craft Stylesheet (Vibrant Palette & High Legibility)
+   Typography: FontShare General Sans (Extralight 200 -> Semibold 600)
+   Stack: TailwindCSS + Lenis + GSAP + AOS + Swiper.js
+   ========================================================================== */
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Extralight.ttf') format('truetype'),
+       url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Extralight.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-ExtralightItalic.ttf') format('truetype'),
+       url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-ExtralightItalic.woff2') format('woff2');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Light.woff2') format('woff2'),
+       url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Regular.woff2') format('woff2'),
+       url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Italic.woff2') format('woff2'),
+       url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Medium.woff2') format('woff2'),
+       url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Semibold.woff2') format('woff2'),
+       url('assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --linen: #F6ECD9;
+  --card-cream: #FCF7EC;
+  --sand: #EAD8B8;
+  --sand-deep: #DEC396;
+  --umber: #18100A;
+  --umber-muted: #3D2C20;
+  --terracotta: #BA361A;
+  --terracotta-dark: #932610;
+  --ochre: #DF9514;
+  --ochre-bright: #F2AE2E;
+  --savanna: #3B662E;
+  --bordo: #6E1B1A;
+}
+
+/* Base & Lenis Smooth Scroll */
+html {
+  font-size: 16.5px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: 'General Sans', 'GeneralSans-Variable', 'GeneralSans-Regular', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--linen);
+  color: var(--umber);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--terracotta);
+  color: #FCF7EC;
+}
+
+/* Explicit Extralight Editorial Display Classes (paired with crisp stroke contrast) */
+.font-display-light {
+  font-family: 'GeneralSans-Extralight', 'General Sans', sans-serif;
+  font-weight: 200;
+  letter-spacing: -0.03em;
+}
+
+.font-display-italic {
+  font-family: 'GeneralSans-Italic', 'GeneralSans-ExtralightItalic', 'General Sans', sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+/* Subtle tactile handmade paper grain overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Navbar scroll state */
+header.site-header {
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+header.site-header.is-scrolled {
+  background-color: rgba(246, 236, 217, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(24, 16, 10, 0.18);
+  box-shadow: 0 10px 30px -18px rgba(24, 16, 10, 0.18);
+}
+
+/* Editorial underline link */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--terracotta);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* GSAP Hero Line Mask */
+.line-mask {
+  overflow: hidden;
+  display: block;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+}
+
+.line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Editorial Image Frame & Hover */
+.editorial-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--sand);
+}
+
+.editorial-frame img.zoom-on-hover {
+  transform: scale(1);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.group:hover .editorial-frame img.zoom-on-hover {
+  transform: scale(1.08) !important;
+}
+
+/* Marquee Track */
+.marquee-wrap {
+  overflow: hidden;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Swiper Collection Customization */
+.acholi-swiper {
+  overflow: visible !important;
+}
+
+.swiper-wrapper-clip {
+  overflow-x: clip;
+}
+
+.acholi-swiper .swiper-slide {
+  height: auto;
+  transition: opacity 0.4s ease;
+}
+
+.acholi-progress .swiper-pagination-progressbar-fill {
+  background: var(--terracotta) !important;
+}
+
+.acholi-progress.swiper-pagination-progressbar {
+  position: relative !important;
+  height: 4px !important;
+  background: rgba(24, 16, 10, 0.16) !important;
+  width: 100%;
+}
+
+.swiper-nav-btn {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.swiper-nav-btn.swiper-button-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Mobile Menu Drawer */
+.mobile-drawer {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-drawer.is-open {
+  clip-path: inset(0 0 0% 0);
+}
+
+/* Hamburger Lines */
+.burger-line {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+button[aria-expanded="true"] .burger-line-1 {
+  transform: translateY(4px) rotate(45deg);
+}
+
+button[aria-expanded="true"] .burger-line-2 {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Custom Toast Notification */
+.editorial-toast {
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+.editorial-toast.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+/* Lightbox Modal */
+.lightbox-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.lightbox-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-panel {
+  transform: translateY(18px) scale(0.98);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightbox-backdrop.is-open .lightbox-panel {
+  transform: translateY(0) scale(1);
+}
+
+/* Top Scroll Progress Indicator */
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
